@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MarketThai - Marketplace Web Application
+
+แพลตฟอร์มซื้อขายสินค้าออนไลน์ สร้างด้วย Next.js, TypeScript, Tailwind CSS และ Prisma
+
+## Features
+
+- **ระบบสมาชิก** — สมัครสมาชิก / เข้าสู่ระบบ
+- **สินค้า** — ลงขาย, ค้นหา, กรองตามหมวดหมู่, เรียงตามราคา
+- **ตะกร้าสินค้า** — เพิ่ม/ลบ/แก้ไขจำนวน
+- **ระบบสั่งซื้อ** — Checkout พร้อมข้อมูลจัดส่ง, รองรับ COD / โอนเงิน / พร้อมเพย์
+- **รีวิวสินค้า** — ให้คะแนนและเขียนรีวิว
+- **แชท** — สนทนาระหว่างผู้ซื้อและผู้ขาย
+- **Responsive** — รองรับทุกขนาดหน้าจอ
+
+## Tech Stack
+
+- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS
+- **Backend:** Next.js API Routes
+- **Database:** SQLite (via Prisma ORM + better-sqlite3)
+- **Deployment:** Vercel
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20+
+- npm
+
+### Installation
 
 ```bash
+# Clone the repo
+git clone <repo-url>
+cd marketplace
+
+# Install dependencies
+npm install
+
+# Copy environment variables
+cp .env.example .env
+
+# Run database migrations
+npx prisma migrate dev
+
+# Start dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── (auth)/          # Login/Register pages
+│   ├── api/             # API routes
+│   │   ├── auth/        # Auth endpoints
+│   │   ├── cart/        # Cart endpoints
+│   │   ├── messages/    # Chat endpoints
+│   │   ├── orders/      # Order endpoints
+│   │   └── products/    # Product endpoints
+│   ├── cart/            # Cart page
+│   ├── chat/            # Chat page
+│   ├── checkout/        # Checkout page
+│   ├── orders/          # Orders page
+│   ├── products/        # Product listing & detail pages
+│   ├── profile/         # Profile page
+│   └── sell/            # Sell product page
+├── components/          # Shared UI components
+├── lib/                 # Utility functions & DB client
+└── generated/           # Prisma generated client
+```
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+This project is configured for Vercel deployment. Push to your repo and connect it to Vercel.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> **Note:** For production, consider switching from SQLite to PostgreSQL.
